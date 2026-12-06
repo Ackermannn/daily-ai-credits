@@ -1,0 +1,24 @@
+# ===== 凭据 / 状态（绝不入库，登录授权由本人完成）=====
+token.json
+state.json
+*.token
+*.cred
+*.credentials
+.qoder-cn/
+accounts/
+.signin.lock
+*.lock
+
+# ===== 日志与运行时产物 =====
+logs/
+notes/
+*.log
+*.bak
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ===== Qoder 第三方 wasm：由 extract 脚本从本机 CLI 提取生成，不直接提交 =====
+qoder/wasm/qoder_auth.wasm
+qoder/wasm/*.wasm
