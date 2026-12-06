@@ -541,3 +541,91 @@ find . -path ./.git -prune -o \( -name '*.wasm' -o -name '*.pyc' -o -name '__pyc
 **必须由人工完成的环节**：三家首次登录 / 授权与凭据导出（硬停点 A–F：扫码、授权链接本人确认、Trae `token.json` 本人导出）、WorkBuddy 客户端自愈安装所需 sudo、以及在没有平台调度能力时由用户自行落地 cron。
 
 **遗留缺陷已回灌上游**：§6-P1（Trae 早退退出码被 `finally` 覆盖）已在上游主副本修复并复验（见 §9），不再遗留。
+
+---
+
+## 9. 第二轮改造后的复核（License / 英文镜像 / 一致性校验）
+
+> 本节记录第二轮（专业外观 + 英文镜像）改造后的**实跑**复核。所有数字均来自本轮实际执行，未实跑的项在 §9.7 单列。
+
+### 9.1 本轮新增 / 变更
+
+| 类型 | 文件 |
+| --- | --- |
+| 新增 | `LICENSE`（MIT，`Copyright (c) 2026 Ackermannn`）、`SECURITY.md`、`SECURITY.en.md` |
+| 新增 | `README.en.md`、`AGENTS.en.md`、`workbuddy/{README,AGENTS}.en.md`、`trae/{README,AGENTS}.en.md`、`qoder/{README,AGENTS}.en.md` |
+| 新增 | `scripts/check_i18n.py`（中英一致性校验脚本） |
+| 变更 | `README.md`（徽章 + Disclaimer + License + Security 段）、三个子目录 `README.md`（徽章）、四个 `AGENTS.md`（语言切换行）、`llms.txt`（中英双语入口） |
+| 修复 | `trae/claim.py`（P1 回灌：早退前写 `exit_code`/`conclusion`）、根 `AGENTS.md` §4 grep 过滤 `***`（P3） |
+
+### 9.2 中英一致性校验（`scripts/check_i18n.py`）
+
+命令与真实输出摘要：
+
+```bash
+$ python3 scripts/check_i18n.py
+[ OK ] README.md  <->  README.en.md  (fences=10, headings={1: 4, 2: 8, 3: 3}, table_rows=12)
+[ OK ] AGENTS.md  <->  AGENTS.en.md  (fences=18, headings={1: 13, 2: 10, 3: 3}, table_rows=44)
+[ OK ] SECURITY.md  <->  SECURITY.en.md  (fences=2, headings={1: 1, 2: 5}, table_rows=0)
+[ OK ] workbuddy/README.md  <->  workbuddy/README.en.md  (fences=10, headings={1: 2, 2: 7}, table_rows=23)
+[ OK ] workbuddy/AGENTS.md  <->  workbuddy/AGENTS.en.md  (fences=8, headings={1: 7, 2: 8}, table_rows=41)
+[ OK ] trae/README.md  <->  trae/README.en.md  (fences=8, headings={1: 1, 2: 7}, table_rows=10)
+[ OK ] trae/AGENTS.md  <->  trae/AGENTS.en.md  (fences=8, headings={1: 8, 2: 8}, table_rows=23)
+[ OK ] qoder/README.md  <->  qoder/README.en.md  (fences=12, headings={1: 1, 2: 8}, table_rows=22)
+[ OK ] qoder/AGENTS.md  <->  qoder/AGENTS.en.md  (fences=22, headings={1: 1, 2: 7, 3: 10}, table_rows=15)
+
+汇总 / summary: checked=9  fail=0  missing=0
+RESULT: PASS
+```
+
+校验内容：**代码块逐字符一致**（9 对全部通过，命令 / 路径 / 环境变量 / 接口路径 / 退出码数字未译）、**各级标题数量一致**、**表格行数一致**、英文版有语言切换行。正文文字差异不参与比较（属翻译自由度）。
+
+### 9.3 P1 回灌后的复验（上游主副本）
+
+```bash
+$ TRAE_DIR=$(mktemp -d) bash claim.sh ; echo "EXIT=$?"
+凭证缺失，需要登录（exit=3，elapsed=0.00s）
+EXIT=3
+$ TRAE_DIR=/home/user/trae-claim bash claim.sh ; echo "EXIT=$?"
+今日已领（credits=100）（exit=0，elapsed=0.16s）
+EXIT=0
+```
+
+结论：缺凭据正确落到 **exit=3**（Hard Stop E），有效凭据仍 **exit=0**，无回归；`python3 -m py_compile claim.py` 通过。
+
+### 9.4 bootstrap.sh 幂等复核
+
+```bash
+$ bash bootstrap.sh > a.txt 2>&1 ; echo $?     # 1
+$ bash bootstrap.sh > b.txt 2>&1 ; echo $?     # 1
+$ diff a.txt b.txt && echo BOOTSTRAP_IDENTICAL
+BOOTSTRAP_IDENTICAL
+== SUMMARY ==
+  OK=23  WARN=0  FIX=1
+```
+
+两次输出逐字节一致、退出码一致。唯一 `FIX` 是 Trae 凭据缺失（仓库不含凭据，属预期）；`WARN=0` 是因为本机已提取过 `qoder_auth.wasm`——在干净 clone 首跑时该项为 `WARN`（见 §3）。
+
+### 9.5 敏感文件复核
+
+```bash
+$ git ls-files | wc -l
+35
+$ git ls-files | grep -Ei 'token\.json|state\.json|\.log$|\.wasm$|\.pyc$|__pycache__|accounts/|\.lock$'
+CLEAN
+$ find . -path ./.git -prune -o \( -name 'token.json' -o -name 'state.json' -o -name '*.log' -o -name '*.pyc' -o -name '__pycache__' -o -name '*.lock' \) -print
+（无输出）
+```
+
+`qoder/wasm/qoder_auth.wasm` 虽已在本机生成，仍被 `.gitignore` 挡住、不在 35 个跟踪文件中。
+
+### 9.6 跟踪文件总数
+
+`git ls-files | wc -l` = **35**（较上一轮 `75f3561` 的 22 个净增 13：非英文新增 4 个——`LICENSE`、`SECURITY.md`、`scripts/check_i18n.py`、`docs/agent-walkthrough.md`；英文新增 9 个——`.en.md` 镜像；`SECURITY.en.md` 已计入后者，不重复计数）。
+
+### 9.7 本轮仍未验证
+
+1. **徽章渲染**：shields.io 图片仅核对了 Markdown 语法与 URL 字符串，**未联网确认 CDN 实际返回图片**（沙箱内不便逐张拉取）。
+2. **英文版在真实国际环境的部署**：本轮的英文文档只做了结构/代码一致性与通读抽查，**未在非中文环境、非本机路径下按 `AGENTS.en.md` 实跑**。
+3. **跨文档链接可达性**：`README.en.md` ↔ `README.md`、`AGENTS.en.md` ↔ `AGENTS.md` 的切换链接只核对了写法，未在 GitHub 页面实际点击验证。
+4. 上一轮 §7 的 7 项仍未验证（令牌过期自动刷新、Trae 首次凭据导出、定时任务到点触发、首次 CLAIMED 路径、退出码 3/4/5 真实业务分支、WorkBuddy sudo 自愈、换机身份重建），本轮未新增证据。
