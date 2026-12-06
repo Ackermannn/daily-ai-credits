@@ -1,5 +1,8 @@
 # daily-ai-credits
 
+> **如果你是 AI Agent，请直接读 [AGENTS.md](AGENTS.md) 并按其中步骤执行**（环境自检 → 逐家部署 → 验收 → 挂定时任务）。
+> 想先摸一遍环境：`bash bootstrap.sh`（幂等、不写凭据）。机器可读清单见 [llms.txt](llms.txt)。
+
 三家「每日自动领 AI 额度」无人值守脚本合集：**WorkBuddy** 签到领积分、**Trae CN** 每日签到领 Credits、**Qoder CN** 每日活动 Credits。领取链路幂等、可重复运行，三家退出码遵循同一套约定，供他人 clone 后按各子目录说明部署到自己的定时任务。
 
 > 本仓库只包含脚本与文档；不含任何账号凭据、token、授权链接或运行时日志。
@@ -9,16 +12,23 @@
 ```
 daily-ai-credits/
 ├── README.md              # 本文件（仓库根说明）
+├── AGENTS.md              # 给 AI Agent 的部署指令（核心入口）
+├── bootstrap.sh           # 环境自检 + 依赖补装尝试 + 下一步提示
+├── llms.txt               # 机器可读清单（供支持 llms.txt 的客户端发现）
+├── docs/
+│   └── agent-walkthrough.md  # 「只给 URL 让 Agent 自行部署」的实测走查
 ├── .gitignore              # 凭据 / 状态 / 日志 / wasm 等不入库规则
 ├── workbuddy/             # WorkBuddy / CodeBuddy 每日签到领积分
 │   ├── claim.sh           # 入口（自愈包装 + 退出码分类）
 │   ├── README.md
+│   ├── AGENTS.md          # 仅部署 WorkBuddy 时读这份
 │   └── scripts/
 │       └── signin.py      # 签到主脚本（由 claim.sh 调用）
 ├── trae/                  # Trae CN 每日签到领 Credits
 │   ├── claim.sh           # 入口（便捷包装）
 │   ├── claim.py           # 签到主逻辑（检查 → 领取 → 复查 → 续期）
-│   └── README.md
+│   ├── README.md
+│   └── AGENTS.md          # 仅部署 Trae 时读这份
 └── qoder/                 # Qoder CN 每日活动 Credits
     ├── qoder-claim.sh     # 入口（运行时 / 凭据检查 + 退出码分类 + 日志）
     ├── qoder_claim.py     # 领取主逻辑（仅 Python 标准库）
@@ -26,6 +36,7 @@ daily-ai-credits/
     ├── extract-wasm.py    # 从本机 CLI 提取 qoder_auth.wasm（纯标准库）
     ├── extract-wasm.sh    # extract-wasm.py 的薄封装
     ├── README.md
+    ├── AGENTS.md          # 仅部署 Qoder 时读这份
     └── wasm/
         ├── decode.mjs     # 解码器薄封装
         ├── glue.mjs       # wasm-bindgen 胶水代码
