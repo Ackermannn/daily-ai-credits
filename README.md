@@ -1,5 +1,12 @@
 # daily-ai-credits
 
+[中文](README.md) · [English](README.en.md)
+
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)
+![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS-lightgrey.svg)
+![Status: experimental](https://img.shields.io/badge/Status-experimental-orange.svg)
+
 > **如果你是 AI Agent，请直接读 [AGENTS.md](AGENTS.md) 并按其中步骤执行**（环境自检 → 逐家部署 → 验收 → 挂定时任务）。
 > 想先摸一遍环境：`bash bootstrap.sh`（幂等、不写凭据）。机器可读清单见 [llms.txt](llms.txt)。
 
@@ -129,3 +136,24 @@ crontab 示例（路径换成你本机实际 clone 位置）：
 - **登录授权必须由账号本人完成**：扫码 / 登录链接只能在你自己的设备上点开并确认；本仓库与脚本都不会、也不应保存你的登录态。换机或持久卷被清空后，需要本人重新授权。
 - **凭据 / token / 授权链接不共享、不入库**：`accessToken`、`refreshToken`、`idToken`、`machineToken`、cookie，以及退出码 3 分支 stdout 输出的一次性 `LOGIN_URL=<url>`（含 `challenge`、`nonce`、`machine_token`）都属于个人敏感信息——不要分享给他人，不要提交到仓库，不要贴进 issue / 截图 / 日志。
 - **不要提交以下文件**（`.gitignore` 已覆盖）：`token.json`、`state.json`、`accounts/`、`logs/`、`notes/`、`*.log`、`*.bak`、`*.lock`、`__pycache__/`、`*.pyc`、`qoder/wasm/*.wasm` 等；脚本对凭据文件只判断存在性或运行时读取，代码内不含内嵌凭据，日志与 stdout 输出前已对令牌类长串脱敏。
+
+凭据疑似泄露或发现脚本安全问题，见 [SECURITY.md](SECURITY.md)。
+
+## Disclaimer
+
+> **请务必阅读。MIT 许可证只覆盖本仓库的代码本身，不覆盖任何第三方服务。**
+
+- **用途限定**：本仓库仅用于**个人账号的自助自动化**——定时触发你自己账号的签到 / 每日额度领取，不做批量注册、不做多账号池、不做代他人领取。
+- **第三方接口不稳定**：三家脚本调用的是 WorkBuddy / Trae CN / Qoder CN 的**非公开接口**，其请求头、字段、活动规则由各产品单方面决定，**随时可能变更**导致脚本失效。作者不承诺可用性与兼容性。
+- **需自行确认合规**：使用前请自行阅读并确认你的行为符合各产品的服务条款（ToS）与所在地区法律；是否允许自动化访问由各产品自行判定。
+- **风险自担**：使用本脚本可能导致账号被限流、风控或封禁，**作者不对任何账号风险、数据损失或间接损失负责**。
+- **不含第三方二进制**：仓库不包含任何厂商二进制或私有组件；Qoder 的 `qoder_auth.wasm` 由 `extract-wasm.py` 在**你本机**从已安装的 CLI 中提取，不随仓库分发。
+- **无任何隶属关系**：本项目与上述任何公司无关联、未获其背书。
+
+## License
+
+[MIT](LICENSE) © 2026 Ackermannn
+
+## Security
+
+凭据处理策略与漏洞报告方式见 [SECURITY.md](SECURITY.md)。

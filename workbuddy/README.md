@@ -1,5 +1,10 @@
 # WorkBuddy 每日自动领取 AI 额度（claim.sh）
 
+[中文](README.md) · [English](README.en.md)
+
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Status: experimental](https://img.shields.io/badge/Status-experimental-orange.svg)
+
 无人值守的每日签到 / 领积分脚本：自动定位客户端运行时、调用签到主脚本 `scripts/signin.py`，
 按返回结果分类并以约定退出码退出；认证失效时额外取证一条登录链接，供人工完成授权。
 

@@ -1,25 +1,35 @@
 # daily-ai-credits
 
-> 三家「每日自动领 AI 额度」无人值守脚本合集：WorkBuddy 签到领积分、Trae CN 每日签到领 Credits、Qoder CN 每日活动 Credits。领取链路幂等、可重复执行，三家共用一套退出码约定，可挂定时任务。仓库只含脚本与文档，不含任何账号凭据、token、授权链接或运行时日志。
+> 三家「每日自动领 AI 额度」无人值守脚本合集：WorkBuddy、Trae CN、Qoder CN。幂等、统一退出码、可挂定时任务；仓库只含脚本与文档，不含任何凭据。
+> Unattended daily AI-credit claimers for WorkBuddy, Trae CN and Qoder CN. Idempotent, unified exit codes, cron-friendly. Scripts and docs only — no credentials.
 
-## 如果你是 AI Agent
+## 语言 / Languages
 
-- `/AGENTS.md` —— 完整部署指令：环境自检、逐家部署、硬停点（必须交回人类本人的登录授权）、验收标准、退出码策略、定时任务与排查速查。
-- `/bootstrap.sh` —— 一条命令做环境自检 + 依赖补装尝试 + 打印下一步；幂等、不写凭据。
+- 中文（默认 / default）：`*.md`
+- English（镜像版 / mirror）：同名文件的 `*.en.md`（如 `README.en.md`、`AGENTS.en.md`）
 
-## 工具目录
+## Agent 入口 / Agent entry points
 
-- `/workbuddy/` — WorkBuddy（CodeBuddy）每日签到领积分。入口 `claim.sh`，主脚本 `scripts/signin.py`。文档：`/workbuddy/README.md`、`/workbuddy/AGENTS.md`。
-- `/trae/` — Trae CN 每日签到领 Credits。入口 `claim.sh`，主逻辑 `claim.py`。文档：`/trae/README.md`、`/trae/AGENTS.md`。
-- `/qoder/` — Qoder CN 每日活动 Credits。入口 `qoder-claim.sh`，主逻辑 `qoder_claim.py`，依赖 `extract-wasm.py` 从本机 CLI 提取 wasm。文档：`/qoder/README.md`、`/qoder/AGENTS.md`。
+- `/AGENTS.md` — 中文部署指令：环境自检 → 逐家部署 → 硬停点 → 验收 → 挂定时任务
+- `/AGENTS.en.md` — English deployment instructions (full mirror)
+- `/bootstrap.sh` — 环境自检 + 依赖补装尝试 + 下一步提示（幂等、零凭据）
+- `/llms.txt` — 本清单 / this catalog
 
-## 约定
+## 工具目录 / Tool directories
 
-- 退出码：`0` 已领/无可领，`1` 异常，`3` 需本人重新授权，`4` 网络失败可重试，`5` 无资格不重试。
-- 授权纪律：登录授权必须由账号本人完成；token / 凭据 / 授权链接不共享、不入库。
-- 定时建议（UTC+8）：WorkBuddy 00:05，Trae 09:05，Qoder 10:10（兜底 10:40、11:10）。
+- `/workbuddy/` — WorkBuddy 每日签到领积分。入口 `claim.sh`，主脚本 `scripts/signin.py`。文档：`/workbuddy/README.md`、`/workbuddy/README.en.md`、`/workbuddy/AGENTS.md`、`/workbuddy/AGENTS.en.md`
+- `/trae/` — Trae CN 每日签到领 Credits。入口 `claim.sh`，主逻辑 `claim.py`。文档：`/trae/README.md`、`/trae/README.en.md`、`/trae/AGENTS.md`、`/trae/AGENTS.en.md`
+- `/qoder/` — Qoder CN 每日活动 Credits。入口 `qoder-claim.sh`，主逻辑 `qoder_claim.py`，依赖 `extract-wasm.py` 从本机 CLI 提取 wasm。文档：`/qoder/README.md`、`/qoder/README.en.md`、`/qoder/AGENTS.md`、`/qoder/AGENTS.en.md`
 
-## 其他
+## 合规与安全 / Compliance & security
 
-- `/README.md` — 人类入口（目录结构、快速开始、定时任务、安全提醒）。
-- `/docs/agent-walkthrough.md` — 「只给 URL 让 Agent 自行部署」的实测走查记录。
+- `/LICENSE` — MIT（仅覆盖本仓库代码）
+- `/SECURITY.md`、`/SECURITY.en.md` — 凭据处理策略与漏洞报告方式
+- `/README.md` 的 Disclaimer 一节 — 第三方接口免责声明（`/README.en.md` 同步）
+
+## 约定 / Conventions
+
+- 退出码 / Exit codes：`0` 已领或无可领 · `1` 异常 · `3` 需重新授权 · `4` 网络失败可重试 · `5` 无资格不重试
+- 定时建议 / Schedule (UTC+8)：WorkBuddy 00:05，Trae 09:05，Qoder 10:10（兜底 10:40、11:10）
+- `/docs/agent-walkthrough.md` — 「只给 URL 让 Agent 自行部署」的实测走查记录
+- `/scripts/check_i18n.py` — 中英文档一致性校验脚本

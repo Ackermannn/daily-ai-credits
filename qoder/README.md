@@ -1,5 +1,10 @@
 # Qoder CN 每日 Credits 自动领取
 
+[中文](README.md) · [English](README.en.md)
+
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Status: experimental](https://img.shields.io/badge/Status-experimental-orange.svg)
+
 无人值守领取 Qoder CN 账号每日活动 Credits 的脚本集合，仅使用 Python 标准库 +
 Node 自带能力，不需要 `pip install`。领取链路幂等，可重复运行。
 

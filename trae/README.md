@@ -1,5 +1,10 @@
 # Trae CN 每日自动签到领 Credits
 
+[中文](README.md) · [English](README.en.md)
+
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Status: experimental](https://img.shields.io/badge/Status-experimental-orange.svg)
+
 无人值守的 Trae CN（api.trae.cn）每日签到脚本：检查签到状态，未领则领取并复查结果；Token 临近过期时用 RefreshToken 静默续期，凭证原子写回并保持 `0600` 权限。
 
 ## 简介

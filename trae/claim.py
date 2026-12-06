@@ -375,7 +375,11 @@ def main() -> int:
             token = load_token()
         except Exception as e:
             append_log(f"[{iso_now()}] ERROR 凭证文件不可读: {type(e).__name__}: {e}")
-            return EXIT_NEED_LOGIN
+            # 注意：下方 finally 末尾会 return exit_code，早退前必须先写对 exit_code，
+            # 否则直接 return 的退出码会被 finally 的返回值覆盖。
+            exit_code = EXIT_NEED_LOGIN
+            conclusion = "凭证缺失，需要登录"
+            return exit_code
 
         # 1) 本地校验 JWT exp；过期/缺失则走刷新
         exp = jwt_exp_seconds(token.get("Token", ""))
@@ -388,16 +392,22 @@ def main() -> int:
                 isinstance(refresh_exp, (int, float)) and refresh_exp / 1000 <= time.time()
             ):
                 append_log(f"[{iso_now()}] ERROR token 过期且 refresh 不可用，需要重新登录")
-                return EXIT_NEED_LOGIN
+                exit_code = EXIT_NEED_LOGIN
+                conclusion = "需要重新登录"
+                return exit_code
             try:
                 token = refresh_token(token)
                 refreshed = True
             except RefreshInvalid as e:
                 append_log(f"[{iso_now()}] ERROR {e}")
-                return EXIT_NEED_LOGIN
+                exit_code = EXIT_NEED_LOGIN
+                conclusion = "需要重新登录"
+                return exit_code
             except NetError as e:
                 append_log(f"[{iso_now()}] ERROR 刷新网络失败: {e}")
-                return EXIT_NETWORK
+                exit_code = EXIT_NETWORK
+                conclusion = "刷新网络失败，待重试"
+                return exit_code
 
         # 2) status
         st = call_status(token)

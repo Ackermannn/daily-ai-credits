@@ -1,5 +1,7 @@
 # AGENTS.md — 给 AI Agent 的部署指令
 
+[中文](AGENTS.md) · [English](AGENTS.en.md)
+
 > **任务定义**：读完本文件后，请按下面步骤，把本仓库的 WorkBuddy / Trae CN / Qoder CN 三家「每日自动领 AI 额度」脚本部署到**当前这台机器**，并挂好定时任务；遇到只能由人类本人完成的登录授权，按「硬停点」把控制权交回用户。
 >
 > 你可以执行命令、读写文件、安装依赖。**但登录授权类的动作必须交回人类本人**——不要索要或代填账号密码、不要代替用户过验证码、不要伪造设备指纹、不要使用他人凭据。
@@ -161,9 +163,9 @@ echo "exit=$?"
    ```bash
    grep -nE 'eyJ[A-Za-z0-9_-]{20,}|[A-Za-z0-9_-]{40,}\.[A-Za-z0-9_-]{20,}\.' \
      "$HOME/workbuddy-claim.log" "$HOME/qoder-cn-claim.log" "$TRAE_BASE"/logs/*.log 2>/dev/null \
-     | grep -v 'redacted' || echo "NO_TOKEN_IN_LOG"
+     | grep -viE 'redacted|\*\*\*' || echo "NO_TOKEN_IN_LOG"
    ```
-   只应看到 `<redacted>` 或字段名，不应出现完整 JWT。
+   只应看到 `<redacted>` / `***` 之类的脱敏占位或字段名，不应出现完整 JWT。
 
 ---
 
