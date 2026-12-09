@@ -13,12 +13,17 @@ A collection of unattended scripts for "daily automatic AI credit claiming" acro
 
 > This repository contains only scripts and documentation; it holds no account credentials, tokens, authorization links, or runtime logs.
 
+## Share with a friend
+
+If you'd rather not walk someone through the docs, copy the prompt in [SHARE-PROMPT.md](SHARE-PROMPT.md) and hand it to their own AI assistant (short version and full version, Chinese and English).
+
 ## Directory Structure
 
 ```
 daily-ai-credits/
 ├── README.md              # 本文件（仓库根说明）
 ├── AGENTS.md              # 给 AI Agent 的部署指令（核心入口）
+├── SHARE-PROMPT.md        # 分享给好友的提示词（整段复制即可转发）
 ├── bootstrap.sh           # 环境自检 + 依赖补装尝试 + 下一步提示
 ├── llms.txt               # 机器可读清单（供支持 llms.txt 的客户端发现）
 ├── docs/

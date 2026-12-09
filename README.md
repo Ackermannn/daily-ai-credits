@@ -14,12 +14,17 @@
 
 > 本仓库只包含脚本与文档；不含任何账号凭据、token、授权链接或运行时日志。
 
+## 分享给好友
+
+不想让对方读技术文档的话，把 [SHARE-PROMPT.md](SHARE-PROMPT.md) 里那段提示词整段复制给对方，由对方交给自己的 AI 助手执行即可（含一句话版与完整版，中英双语）。
+
 ## 目录结构
 
 ```
 daily-ai-credits/
 ├── README.md              # 本文件（仓库根说明）
 ├── AGENTS.md              # 给 AI Agent 的部署指令（核心入口）
+├── SHARE-PROMPT.md        # 分享给好友的提示词（整段复制即可转发）
 ├── bootstrap.sh           # 环境自检 + 依赖补装尝试 + 下一步提示
 ├── llms.txt               # 机器可读清单（供支持 llms.txt 的客户端发现）
 ├── docs/
